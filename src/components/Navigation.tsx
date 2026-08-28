@@ -5,9 +5,9 @@ import {
   Video,
   Settings,
   Database,
-  GraduationCap,
   Sparkles,
-  Home
+  Home,
+  ShieldCheck
 } from 'lucide-react';
 import { CourseInfo } from '../data/mockVisiaBootcampData';
 
@@ -33,16 +33,18 @@ export const Navigation: React.FC<NavigationProps> = ({
       <div className="header-container">
         
         {/* Brand Section */}
-        <div className="brand-section">
+        <div className="brand-section" onClick={() => onViewChange('LANDING')}>
           <div className="brand-logo-badge">
-            <GraduationCap size={24} />
+            <Sparkles size={22} className="animate-pulse-glow" style={{ color: '#818cf8' }} />
           </div>
           <div>
             <div className="brand-title">
               VISIA <span className="text-gradient">Bootcamp Box</span>
             </div>
-            <div className="brand-subtitle font-mono">
-              Vercel Frontend • Google Ecosystem Backend
+            <div className="brand-subtitle font-mono" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span style={{ color: '#6366f1' }}>Vercel</span>
+              <span style={{ opacity: 0.4 }}>•</span>
+              <span style={{ color: '#06b6d4' }}>Google Ecosystem</span>
             </div>
           </div>
         </div>
@@ -87,11 +89,16 @@ export const Navigation: React.FC<NavigationProps> = ({
           <button
             onClick={onOpenSetupModal}
             className={`badge ${isConnected ? 'badge-emerald' : 'badge-amber'}`}
-            style={{ cursor: 'pointer', padding: '0.5rem 0.85rem' }}
+            style={{ cursor: 'pointer', padding: '0.55rem 0.95rem', transition: 'all 0.25s ease' }}
+            title="Cấu hình Google Sheet API Backend"
           >
-            <Database size={14} />
+            {isConnected ? (
+              <span className="live-dot"></span>
+            ) : (
+              <Database size={14} />
+            )}
             <span>{isConnected ? 'Google Sheet LIVE' : 'Chế độ Demo'}</span>
-            <Settings size={14} style={{ opacity: 0.7 }} />
+            <Settings size={13} style={{ opacity: 0.75, marginLeft: '0.1rem' }} />
           </button>
 
           <a
@@ -99,7 +106,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-meet"
-            style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}
+            style={{ fontSize: '0.825rem', padding: '0.55rem 1.1rem' }}
           >
             <Video size={16} />
             <span>Google Meet</span>
