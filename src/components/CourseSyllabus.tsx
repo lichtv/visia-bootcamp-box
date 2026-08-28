@@ -41,131 +41,93 @@ export const CourseSyllabus: React.FC<CourseSyllabusProps> = ({
   };
 
   return (
-    <div className="space-y-8 animate-fade-in pb-12">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingBottom: '3rem' }}>
       
       {/* Hero Banner */}
-      <div className="glass-panel p-6 sm:p-10 bg-gradient-to-r from-indigo-950/80 via-[#0e1326] to-purple-950/80 border-indigo-500/40 relative overflow-hidden shimmer-border">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-3 max-w-2xl">
-            <span className="badge badge-indigo">Lộ Trình Đào Tạo VISIA Bootcamp</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-heading tracking-tight">
+      <div className="hero-section">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
+          <div>
+            <span className="badge badge-indigo" style={{ marginBottom: '0.75rem' }}>LỘ TRÌNH ĐÀO TẠO VISIA BOOTCAMP</span>
+            <h2 style={{ fontSize: '2.25rem', fontWeight: 900, fontFamily: 'Outfit', color: '#ffffff', marginBottom: '0.5rem' }}>
               {courseInfo.title}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p style={{ fontSize: '0.95rem', color: '#cbd5e1', maxWidth: '650px', marginBottom: '1rem' }}>
               {courseInfo.tagline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-2">
-              <span className="flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-indigo-400" />
+            <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.8rem', color: '#94a3b8' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <BookOpen size={16} style={{ color: '#818cf8' }} />
                 {modules.length} Modules • {totalLessons} Bài học thực chiến
               </span>
-              <span className="flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-cyan-400" />
-                Google Classroom: <strong className="text-white font-mono">{courseInfo.classroomCode}</strong>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <GraduationCap size={16} style={{ color: '#06b6d4' }} />
+                Classroom Code: <strong style={{ color: '#ffffff', fontFamily: 'JetBrains Mono' }}>{courseInfo.classroomCode}</strong>
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 shrink-0">
-            <a
-              href={courseInfo.driveFolderUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary text-xs py-2.5 px-5 justify-center shadow-lg"
-            >
-              <ExternalLink className="w-4 h-4 text-indigo-400" />
-              <span>Thư Mục Bài Giảng Google Drive</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <a href={courseInfo.driveFolderUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <ExternalLink size={16} style={{ color: '#818cf8' }} />
+              <span>Thư Mục Google Drive</span>
             </a>
 
-            <a
-              href={courseInfo.defaultMeetUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-meet text-xs py-2.5 px-5 justify-center shadow-lg"
-            >
-              <Video className="w-4 h-4" />
-              <span>Phòng Google Meet Trực Tuyến</span>
+            <a href={courseInfo.defaultMeetUrl} target="_blank" rel="noopener noreferrer" className="btn btn-meet">
+              <Video size={16} />
+              <span>Phòng Google Meet</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Curriculum Modules Cards */}
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-xl font-bold text-white font-heading">Danh Mục Modules & Bài Học</h3>
-            <p className="text-xs text-slate-400">Nhấn vào từng bài học để mở tài nguyên Google Drive / Slides và nộp bài tập</p>
-          </div>
-        </div>
+      {/* Modules List */}
+      <div>
+        <h3 style={{ fontSize: '1.35rem', fontWeight: 800, fontFamily: 'Outfit', marginBottom: '1.25rem' }}>
+          Danh Mục Modules & Bài Học
+        </h3>
 
         {modules.map((mod, modIdx) => (
-          <div key={mod.id} className="glass-panel p-6 sm:p-7 border-white/10 hover:border-indigo-500/30 transition-all">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
+          <div key={mod.id} className="module-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
               <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 font-black text-xs flex items-center justify-center border border-indigo-500/30">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <span style={{ width: '32px', height: '32px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem' }}>
                     0{modIdx + 1}
                   </span>
-                  <h4 className="text-lg font-bold text-white font-heading">{mod.title}</h4>
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: 800, fontFamily: 'Outfit' }}>{mod.title}</h4>
                 </div>
-                <p className="text-xs text-slate-400 mt-1 pl-9">{mod.description}</p>
+                <p style={{ fontSize: '0.825rem', color: '#94a3b8', marginTop: '0.35rem', paddingLeft: '2.5rem' }}>{mod.description}</p>
               </div>
-              <span className={`badge shrink-0 self-start sm:self-center ${
-                mod.status === 'COMPLETED' ? 'badge-emerald' : mod.status === 'IN_PROGRESS' ? 'badge-cyan' : 'badge-amber'
-              }`}>
+
+              <span className={`badge ${mod.status === 'COMPLETED' ? 'badge-emerald' : mod.status === 'IN_PROGRESS' ? 'badge-cyan' : 'badge-amber'}`}>
                 {mod.status === 'COMPLETED' ? 'Đã hoàn thành' : mod.status === 'IN_PROGRESS' ? 'Đang diễn ra' : 'Sắp ra mắt'}
               </span>
             </div>
 
-            {/* Lesson List */}
-            <div className="space-y-3">
+            {/* Lessons */}
+            <div>
               {mod.lessons.map((les) => (
-                <div
-                  key={les.id}
-                  onClick={() => setSelectedLesson(les)}
-                  className="p-4 rounded-2xl bg-[#12192f]/60 border border-white/5 hover:border-indigo-500/40 hover:bg-[#12192f] cursor-pointer transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform shrink-0">
-                      {les.type === 'LIVE_MASTERCLASS' ? (
-                        <Video className="w-5 h-5 text-emerald-400" />
-                      ) : les.type === 'HANDS_ON' ? (
-                        <Sparkles className="w-5 h-5 text-cyan-400" />
-                      ) : (
-                        <BookOpen className="w-5 h-5 text-indigo-400" />
-                      )}
+                <div key={les.id} onClick={() => setSelectedLesson(les)} className="lesson-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#818cf8' }}>
+                      {les.type === 'LIVE_MASTERCLASS' ? <Video size={20} style={{ color: '#10b981' }} /> : <BookOpen size={20} />}
                     </div>
 
                     <div>
-                      <h5 className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors">
-                        {les.title}
-                      </h5>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-1">
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-slate-500" />
-                          {les.durationMinutes} phút
-                        </span>
-                        {les.assignmentTitle && (
-                          <span className="text-amber-400 font-semibold flex items-center gap-1">
-                            <FileText className="w-3 h-3" />
-                            Hạn nộp: {les.assignmentDueDate}
-                          </span>
-                        )}
+                      <strong style={{ fontSize: '0.9rem', color: '#ffffff' }}>{les.title}</strong>
+                      <div style={{ display: 'flex', gap: '1rem', fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                        <span><Clock size={12} style={{ display: 'inline', marginRight: '3px' }} />{les.durationMinutes} phút</span>
+                        {les.assignmentTitle && <span style={{ color: '#fcd34d', fontWeight: 600 }}>Hạn nộp: {les.assignmentDueDate}</span>}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 self-end md:self-center">
-                    {les.slideUrl && (
-                      <span className="badge badge-indigo text-[10px]">Slides</span>
-                    )}
-                    {les.recordingUrl && (
-                      <span className="badge badge-emerald text-[10px]">Video Rec</span>
-                    )}
-                    <button className="p-2 rounded-xl bg-white/5 group-hover:bg-indigo-600 text-slate-300 group-hover:text-white transition-all">
-                      <ChevronRight className="w-4 h-4" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    {les.slideUrl && <span className="badge badge-indigo">Slides</span>}
+                    {les.recordingUrl && <span className="badge badge-emerald">Video Rec</span>}
+                    <button style={{ background: 'rgba(255,255,255,0.06)', border: 'none', color: '#ffffff', padding: '0.5rem', borderRadius: '10px', cursor: 'pointer' }}>
+                      <ChevronRight size={16} />
                     </button>
                   </div>
                 </div>
@@ -177,68 +139,44 @@ export const CourseSyllabus: React.FC<CourseSyllabusProps> = ({
 
       {/* Lesson Detail Modal */}
       {selectedLesson && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="glass-panel max-w-2xl w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto border-indigo-500/40">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+        <div className="modal-overlay">
+          <div className="modal-content" style={{ maxWidth: '680px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
               <div>
                 <span className="badge badge-indigo">{selectedLesson.type}</span>
-                <h3 className="text-xl font-bold text-white font-heading mt-1">{selectedLesson.title}</h3>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginTop: '0.35rem' }}>{selectedLesson.title}</h3>
               </div>
-              <button
-                onClick={() => setSelectedLesson(null)}
-                className="text-slate-400 hover:text-white text-xs font-bold"
-              >
-                Đóng ✕
-              </button>
+              <button onClick={() => setSelectedLesson(null)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '0.9rem', cursor: 'pointer' }}>Đóng ✕</button>
             </div>
 
-            <div className="space-y-5 text-xs sm:text-sm text-slate-300">
-              <div className="whitespace-pre-line bg-black/40 p-4 sm:p-5 rounded-2xl border border-white/5 font-sans leading-relaxed">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', fontSize: '0.875rem', color: '#cbd5e1' }}>
+              <div style={{ background: 'rgba(0,0,0,0.4)', padding: '1.25rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', whiteSpace: 'pre-line', lineHeight: 1.6 }}>
                 {selectedLesson.contentMarkdown}
               </div>
 
-              {/* Resource Buttons */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
                 {selectedLesson.slideUrl && (
-                  <a
-                    href={selectedLesson.slideUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary text-xs justify-center py-2.5"
-                  >
-                    <FileText className="w-4 h-4 text-indigo-400" />
-                    <span>Xem Google Presentation Slides</span>
+                  <a href={selectedLesson.slideUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ justifyContent: 'center' }}>
+                    <FileText size={16} style={{ color: '#818cf8' }} />
+                    <span>Xem Slides (Google Docs)</span>
                   </a>
                 )}
                 {selectedLesson.recordingUrl && (
-                  <a
-                    href={selectedLesson.recordingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary text-xs justify-center py-2.5"
-                  >
-                    <PlayCircle className="w-4 h-4 text-emerald-400" />
-                    <span>Xem Video Recording (Google Drive)</span>
+                  <a href={selectedLesson.recordingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ justifyContent: 'center' }}>
+                    <PlayCircle size={16} style={{ color: '#10b981' }} />
+                    <span>Xem Video Recording (Drive)</span>
                   </a>
                 )}
               </div>
 
-              {/* Assignment Box */}
               {selectedLesson.assignmentTitle && (
-                <div className="mt-6 p-5 rounded-2xl bg-gradient-to-r from-indigo-950/60 to-purple-950/50 border border-indigo-500/30">
-                  <h4 className="text-sm font-bold text-indigo-300 mb-1 font-heading">
-                    {selectedLesson.assignmentTitle}
-                  </h4>
-                  <p className="text-xs text-slate-400 mb-4">
-                    Hạn nộp bài: <strong className="text-amber-400 font-bold">{selectedLesson.assignmentDueDate}</strong>
-                  </p>
+                <div style={{ background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.1) 100%)', border: '1px solid rgba(99, 102, 241, 0.3)', padding: '1.25rem', borderRadius: '16px' }}>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#a5b4fc', marginBottom: '0.25rem' }}>{selectedLesson.assignmentTitle}</h4>
+                  <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '1rem' }}>Hạn nộp: <strong style={{ color: '#fcd34d' }}>{selectedLesson.assignmentDueDate}</strong></p>
 
-                  <button
-                    onClick={() => setIsSubmitModalOpen(true)}
-                    className="btn-primary text-xs py-2.5 px-5 shadow-lg"
-                  >
-                    <Upload className="w-4 h-4" />
-                    <span>Nộp Tệp Bài Tập Qua Google Drive</span>
+                  <button onClick={() => setIsSubmitModalOpen(true)} className="btn btn-primary">
+                    <Upload size={16} />
+                    <span>Nộp Bài Tập Qua Google Drive</span>
                   </button>
                 </div>
               )}
@@ -247,46 +185,36 @@ export const CourseSyllabus: React.FC<CourseSyllabusProps> = ({
         </div>
       )}
 
-      {/* Homework Submission Modal */}
+      {/* Submission Link Modal */}
       {isSubmitModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="glass-panel max-w-md w-full p-6 sm:p-8 animate-fade-in border-indigo-500/40">
-            <h3 className="text-lg font-bold text-white font-heading mb-2">Nộp Bài Tập Học Viên</h3>
-            <p className="text-xs text-slate-400 mb-5">
-              Dán đường dẫn tệp Google Drive / Docs / Sheet đã mở quyền truy cập cho Chuyên gia VISIA.
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '0.5rem' }}>Nộp Bài Tập Học Viên</h3>
+            <p style={{ fontSize: '0.825rem', color: '#94a3b8', marginBottom: '1.25rem' }}>
+              Dán đường dẫn tệp Google Drive / Docs / Sheet đã mở quyền cho Chuyên gia VISIA.
             </p>
 
             {submitSuccess ? (
-              <div className="p-5 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center py-6">
-                ✓ Nộp bài tập thành công! Kết quả đã ghi nhận vào Google Sheet.
+              <div style={{ background: 'rgba(16, 185, 129, 0.2)', border: '1px solid rgba(16, 185, 129, 0.4)', color: '#6ee7b7', padding: '1.5rem', borderRadius: '16px', textAlign: 'center', fontWeight: 700, fontSize: '0.85rem' }}>
+                ✓ Nộp bài tập thành công! Kết quả đã lưu vào Google Sheet.
               </div>
             ) : (
-              <form onSubmit={handleSubmitHomework} className="space-y-4">
+              <form onSubmit={handleSubmitHomework} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1">
-                    Google Drive File Link
-                  </label>
+                  <label style={{ fontSize: '0.85rem', display: 'block', marginBottom: '0.4rem' }}>Google Drive File URL</label>
                   <input
                     type="url"
                     value={driveFileUrl}
                     onChange={(e) => setDriveFileUrl(e.target.value)}
                     placeholder="https://drive.google.com/file/d/..."
-                    className="glass-input text-xs"
+                    className="glass-input"
                     required
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsSubmitModalOpen(false)}
-                    className="btn-secondary text-xs"
-                  >
-                    Hủy
-                  </button>
-                  <button type="submit" className="btn-primary text-xs">
-                    Xác Nhận Nộp Bài
-                  </button>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+                  <button type="button" onClick={() => setIsSubmitModalOpen(false)} className="btn btn-secondary">Hủy</button>
+                  <button type="submit" className="btn btn-primary">Xác Nhận Nộp Bài</button>
                 </div>
               </form>
             )}
