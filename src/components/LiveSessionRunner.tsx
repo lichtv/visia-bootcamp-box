@@ -11,7 +11,8 @@ import {
   Users,
   FileText,
   Sparkles,
-  Share2
+  Zap,
+  Mic
 } from 'lucide-react';
 import { LiveSession } from '../data/mockVisiaBootcampData';
 
@@ -26,17 +27,17 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
 }) => {
   const currentSession = sessions[0] || {
     id: 'demo-live',
-    title: 'Live Session: Tự động hóa Doanh nghiệp với AI Workers',
+    title: 'Live Masterclass 03: Tích hợp Google Workspace & Auto-Gmail Workflows',
     startTime: '19:30',
     endTime: '21:30',
     meetUrl: defaultMeetUrl,
-    speaker: 'Chuyên gia VISIA',
+    speaker: 'Chuyên gia VISIA - Lê Trần Vũ',
     status: 'LIVE_NOW',
     agenda: [
-      '19:30 - 19:45: Warm-up & Khai mạc buổi học',
-      '19:45 - 20:30: Hướng dẫn kỹ thuật thiết kế AI Agent Workflows',
-      '20:30 - 21:00: Thực hành chia nhóm Breakout Room',
-      '21:00 - 21:30: Q&A và Chốt bài tập về nhà'
+      '19:30 - 19:45: Check-in, giao lưu và giải đáp thắc mắc tuần trước',
+      '19:45 - 20:45: Hướng dẫn kỹ thuật thiết kế Google Sheet + Apps Script + Gmail API',
+      '20:45 - 21:15: Thực hành chia nhóm Breakout Room dựng hệ thống tự động hóa',
+      '21:15 - 21:30: Q&A và Giao bài tập cá nhân Module 2'
     ]
   };
 
@@ -75,33 +76,37 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
   return (
     <div className="space-y-8 animate-fade-in pb-12">
       
-      {/* Session Hero Banner */}
-      <div className="glass-panel p-6 md:p-8 bg-gradient-to-br from-indigo-950/60 via-[#131b2e] to-cyan-950/60 border-indigo-500/30 relative overflow-hidden">
+      {/* Stage Hero Banner */}
+      <div className="glass-panel p-6 sm:p-10 bg-gradient-to-br from-indigo-950/80 via-[#0e1326] to-cyan-950/80 border-indigo-500/40 relative overflow-hidden shimmer-border">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="badge badge-emerald animate-pulse flex items-center gap-1">
-                <Video className="w-3.5 h-3.5" />
-                <span>TRỰC TIẾP LIVE SESSION</span>
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="badge badge-emerald animate-pulse flex items-center gap-1.5 py-1 px-3">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>TRỰC TIẾP LIVE MASTERCLASS</span>
               </span>
-              <span className="text-xs text-slate-400">Giảng viên: {currentSession.speaker}</span>
+              <span className="badge badge-indigo flex items-center gap-1">
+                <Mic className="w-3.5 h-3.5" />
+                <span>{currentSession.speaker}</span>
+              </span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white font-heading">
+
+            <h2 className="text-2xl sm:text-4xl font-black text-white font-heading tracking-tight leading-tight">
               {currentSession.title}
             </h2>
-            <p className="text-xs md:text-sm text-slate-300 mt-2 max-w-2xl">
-              Hệ thống hỗ trợ Chuyên gia điều phối nhịp độ buổi học, phòng họp Google Meet, bộ đếm thời gian thực hành và ghi chú trực tiếp.
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+              Sân khấu điều hành trực tiếp dành cho Chuyên gia: Đếm giờ thực hành, quản lý kịch bản buổi học và phát Google Meet link tức thì.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="shrink-0">
             <a
               href={currentSession.meetUrl || defaultMeetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-meet text-sm py-3 px-6 justify-center shadow-lg shadow-emerald-600/30 text-base font-bold"
+              className="btn-meet text-sm py-4 px-7 justify-center shadow-2xl text-base font-extrabold"
             >
-              <Video className="w-5 h-5" />
+              <Video className="w-6 h-6" />
               <span>VÀO PHÒNG GOOGLE MEET</span>
               <ExternalLink className="w-4 h-4 opacity-80" />
             </a>
@@ -110,30 +115,34 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
       </div>
 
       {/* Main Grid: Timer & Agenda vs Notes & Breakout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        {/* Left 2 Cols: Timer & Agenda Checklist */}
-        <div className="lg:col-span-2 space-y-6">
+        {/* Left 7 Cols: Timer & Agenda Checklist */}
+        <div className="lg:col-span-7 space-y-6">
           
           {/* Practice Timer */}
-          <div className="glass-panel p-6">
+          <div className="glass-panel p-6 sm:p-8">
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-indigo-400" />
-                <h3 className="text-lg font-bold text-white">Bộ Đếm Thời gian Thực hành (Timer)</h3>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white font-heading">Bộ Đếm Thời Gian Thực Hành (Practice Timer)</h3>
+                  <p className="text-xs text-slate-400">Điều phối nhịp độ thảo luận nhóm của học viên</p>
+                </div>
               </div>
-              <span className="text-xs text-slate-400">Điều phối thời gian học viên thảo luận</span>
             </div>
 
-            <div className="flex flex-col items-center justify-center py-6 bg-black/30 rounded-2xl border border-white/5">
-              <div className="text-6xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 font-mono tracking-wider">
+            <div className="flex flex-col items-center justify-center py-8 px-4 bg-gradient-to-b from-black/60 to-[#070913] rounded-2xl border border-white/10 shadow-inner">
+              <div className="text-6xl sm:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 font-mono tracking-widest drop-shadow-2xl">
                 {formatTime(timerSeconds)}
               </div>
 
-              <div className="flex items-center gap-3 mt-6">
+              <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
                 <button
                   onClick={() => setIsTimerRunning(!isTimerRunning)}
-                  className={`btn-primary text-xs py-2 px-5 ${
+                  className={`btn-primary text-xs sm:text-sm py-2.5 px-6 ${
                     isTimerRunning ? 'bg-amber-600 hover:bg-amber-700' : ''
                   }`}
                 >
@@ -146,28 +155,28 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
                     setIsTimerRunning(false);
                     setTimerSeconds(25 * 60);
                   }}
-                  className="btn-secondary text-xs py-2 px-4"
+                  className="btn-secondary text-xs sm:text-sm py-2.5 px-5"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Đặt lại (25p)</span>
                 </button>
 
-                <div className="flex items-center gap-1 ml-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setTimerSeconds(5 * 60)}
-                    className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] text-slate-300"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 font-bold"
                   >
                     5p
                   </button>
                   <button
                     onClick={() => setTimerSeconds(15 * 60)}
-                    className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] text-slate-300"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 font-bold"
                   >
                     15p
                   </button>
                   <button
                     onClick={() => setTimerSeconds(30 * 60)}
-                    className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] text-slate-300"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 font-bold"
                   >
                     30p
                   </button>
@@ -177,10 +186,10 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
           </div>
 
           {/* Live Session Agenda Checklist */}
-          <div className="glass-panel p-6">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <div className="glass-panel p-6 sm:p-7">
+            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2 font-heading">
               <CheckSquare className="w-5 h-5 text-indigo-400" />
-              <span>Kịch bản Agenda Buổi học (Coordinator Checklist)</span>
+              <span>Kịch Bản Agenda Buổi Học (Live Checklist)</span>
             </h3>
 
             <div className="space-y-3">
@@ -190,10 +199,10 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
                   <div
                     key={idx}
                     onClick={() => toggleAgendaItem(idx)}
-                    className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
+                    className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
                       isDone
                         ? 'bg-emerald-950/20 border-emerald-500/30 text-slate-400 line-through'
-                        : 'bg-[#131b2e]/60 border-white/5 text-white hover:border-indigo-500/30'
+                        : 'bg-[#12192f]/60 border-white/5 text-white hover:border-indigo-500/40'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -202,7 +211,7 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
                       ) : (
                         <Square className="w-5 h-5 text-slate-500 shrink-0" />
                       )}
-                      <span className="text-sm font-medium">{item}</span>
+                      <span className="text-xs sm:text-sm font-semibold">{item}</span>
                     </div>
                     {isDone && <span className="badge badge-emerald text-[10px]">Đã xong</span>}
                   </div>
@@ -213,50 +222,54 @@ export const LiveSessionRunner: React.FC<LiveSessionRunnerProps> = ({
 
         </div>
 
-        {/* Right Col: Live Notes & Breakout Allocator */}
-        <div className="space-y-6">
+        {/* Right 5 Cols: Live Notes & Breakout Allocator */}
+        <div className="lg:col-span-5 space-y-6">
           
           {/* Live Coordinator Notes */}
           <div className="glass-panel p-6">
-            <h3 className="text-md font-bold text-white mb-2 flex items-center gap-2">
+            <h3 className="text-md font-bold text-white mb-2 flex items-center gap-2 font-heading">
               <FileText className="w-4 h-4 text-cyan-400" />
-              <span>Sổ tay Ghi chú Trực tiếp</span>
+              <span>Sổ Tay Ghi Chú Trực Tiếp</span>
             </h3>
             <p className="text-xs text-slate-400 mb-3">
-              Lưu lại câu hỏi hay của học viên, vấn đề phát sinh hoặc nhắc nhở sau buổi học.
+              Lưu lại thắc mắc của học viên, các ý tưởng hay và nhắc nhở sau buổi học.
             </p>
 
             <textarea
               rows={8}
               value={liveNotes}
               onChange={(e) => setLiveNotes(e.target.value)}
-              placeholder="Ghi chú trực tiếp trong quá trình điều phối buổi học tại đây..."
+              placeholder="Ghi chú trực tiếp trong quá trình điều phối tại đây..."
               className="glass-input text-xs"
             />
           </div>
 
           {/* Quick Breakout Room Assistant */}
-          <div className="glass-panel p-6 bg-gradient-to-b from-indigo-950/30 to-[#131b2e]">
-            <h3 className="text-md font-bold text-white mb-2 flex items-center gap-2">
+          <div className="glass-panel p-6 bg-gradient-to-b from-indigo-950/40 to-[#12192f]">
+            <h3 className="text-md font-bold text-white mb-2 flex items-center gap-2 font-heading">
               <Users className="w-4 h-4 text-indigo-400" />
-              <span>Phân chia Nhóm Google Meet Breakout</span>
+              <span>Phân Chia Nhóm Google Meet Breakout</span>
             </h3>
             <p className="text-xs text-slate-400 mb-4">
-              Phân bổ 28 học viên vào 5 nhóm làm bài tập thực hành.
+              Phân bổ 28 học viên vào 4 nhóm làm bài tập thực hành.
             </p>
 
-            <div className="space-y-2">
-              <div className="p-2.5 rounded-lg bg-white/5 border border-white/5 flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">Nhóm 1 (Tối ưu Prompt)</span>
-                <span className="text-indigo-400 font-bold">6 Học viên</span>
+            <div className="space-y-2.5">
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <span className="text-slate-200 font-bold">Nhóm 1 (Tối ưu Prompt)</span>
+                <span className="badge badge-indigo">7 Học viên</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-white/5 border border-white/5 flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">Nhóm 2 (Google Sheets GAS)</span>
-                <span className="text-indigo-400 font-bold">6 Học viên</span>
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <span className="text-slate-200 font-bold">Nhóm 2 (Google Sheets GAS)</span>
+                <span className="badge badge-indigo">7 Học viên</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-white/5 border border-white/5 flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">Nhóm 3 (Auto-Gmail & Meet)</span>
-                <span className="text-indigo-400 font-bold">5 Học viên</span>
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <span className="text-slate-200 font-bold">Nhóm 3 (Auto-Gmail & Meet)</span>
+                <span className="badge badge-indigo">7 Học viên</span>
+              </div>
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <span className="text-slate-200 font-bold">Nhóm 4 (AI Agent SOP)</span>
+                <span className="badge badge-indigo">7 Học viên</span>
               </div>
             </div>
           </div>

@@ -88,23 +88,23 @@ function getSheetDataAsObjects(ss, name) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="glass-panel max-w-2xl w-full p-6 md:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="glass-panel max-w-2xl w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto border-indigo-500/40">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-              <Database className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+              <Database className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">Google Ecosystem Setup Wizard</h3>
-              <p className="text-xs text-slate-400">Kết nối Vercel Frontend với Google Sheets, Gmail & Google Meet</p>
+              <h3 className="text-lg font-bold text-white font-heading">Google Ecosystem Setup Wizard</h3>
+              <p className="text-xs text-slate-400">Kết nối Vercel Frontend với Google Sheets, Gmail API & Google Meet</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xs font-semibold"
+            className="text-slate-400 hover:text-white text-xs font-bold"
           >
             Đóng ✕
           </button>
@@ -114,27 +114,27 @@ function getSheetDataAsObjects(ss, name) {
         <div className="space-y-6">
           
           {/* Step 1 */}
-          <div className="p-4 rounded-xl bg-[#131b2e]/60 border border-white/5 space-y-2">
+          <div className="p-5 rounded-2xl bg-[#12192f]/60 border border-white/5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-indigo-400">BƯỚC 1: Khởi tạo Google Apps Script Code</span>
               <button
                 onClick={handleCopyScriptCode}
-                className="btn-secondary text-[11px] py-1 px-3"
+                className="btn-secondary text-[11px] py-1.5 px-3.5"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>{isCopied ? 'Đã sao chép!' : 'Copy mã Google Apps Script'}</span>
               </button>
             </div>
             <p className="text-xs text-slate-300">
-              Mở Google Sheet của chương trình Bootcamp -&gt; Vào <strong>Extensions (Tiện ích mở rộng)</strong> -&gt; <strong>Apps Script</strong> -&gt; Dán đoạn mã nguồn đã copy.
+              Mở Google Sheet của lớp học Bootcamp -&gt; Vào <strong>Extensions (Tiện ích mở rộng)</strong> -&gt; <strong>Apps Script</strong> -&gt; Dán đoạn mã nguồn từ nút Copy ở trên.
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="p-4 rounded-xl bg-[#131b2e]/60 border border-white/5 space-y-2">
+          <div className="p-5 rounded-2xl bg-[#12192f]/60 border border-white/5 space-y-2">
             <span className="text-xs font-bold text-cyan-400">BƯỚC 2: Triển khai dưới dạng Web App (Deploy)</span>
             <p className="text-xs text-slate-300">
-              Nhấn nút <strong>Deploy</strong> (Triển khai) -&gt; Select <strong>Web App</strong>:
+              Nhấn nút <strong>Deploy</strong> (Triển khai) -&gt; Chọn <strong>New deployment</strong> -&gt; Chọn loại <strong>Web App</strong>:
             </p>
             <ul className="text-xs text-slate-400 list-disc pl-5 space-y-1">
               <li><strong>Execute as:</strong> Me (Địa chỉ Gmail của bạn)</li>
@@ -143,10 +143,10 @@ function getSheetDataAsObjects(ss, name) {
           </div>
 
           {/* Step 3 */}
-          <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 space-y-3">
-            <span className="text-xs font-bold text-emerald-400">BƯỚC 3: Dán Web App URL & Kiểm tra kết nối</span>
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/60 to-purple-950/50 border border-indigo-500/40 space-y-4">
+            <span className="text-xs font-bold text-emerald-400">BƯỚC 3: Dán Web App URL & Kiểm tra kết nối Live</span>
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 Google Apps Script Web App URL
               </label>
               <input
@@ -161,15 +161,15 @@ function getSheetDataAsObjects(ss, name) {
             <button
               onClick={handleTestConnection}
               disabled={isTesting}
-              className="btn-primary text-xs w-full justify-center"
+              className="btn-primary text-xs w-full justify-center py-3 shadow-lg"
             >
               <RefreshCw className={`w-4 h-4 ${isTesting ? 'animate-spin' : ''}`} />
-              <span>{isTesting ? 'Đang kiểm tra kết nối...' : 'Kiểm tra & Lưu Kết nối Google Sheet'}</span>
+              <span>{isTesting ? 'Đang kiểm tra kết nối Live...' : 'Kiểm Tra & Lưu Kết Nối Google Sheet API'}</span>
             </button>
 
             {testResult && (
               <div
-                className={`p-3 rounded-lg border text-xs flex items-center gap-2 ${
+                className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${
                   testResult.success
                     ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300'
                     : 'bg-rose-500/20 border-rose-500/30 text-rose-300'
@@ -187,19 +187,19 @@ function getSheetDataAsObjects(ss, name) {
 
           {/* Google Ecosystem Integrated Capabilities */}
           <div className="pt-2">
-            <h4 className="text-xs font-bold text-slate-300 mb-2">Các tiện ích đã được kích hoạt sẵn:</h4>
-            <div className="grid grid-cols-3 gap-2 text-[11px]">
-              <div className="p-2 rounded-lg bg-white/5 text-center text-slate-300 flex items-center justify-center gap-1">
-                <Mail className="w-3.5 h-3.5 text-rose-400" />
-                <span>Gmail MailApp API</span>
+            <h4 className="text-xs font-bold text-slate-300 mb-2">Các tiện ích Google Ecosystem tích hợp kèm theo:</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]">
+              <div className="p-3 rounded-xl bg-white/5 text-slate-300 flex items-center gap-2 border border-white/5">
+                <Mail className="w-4 h-4 text-rose-400 shrink-0" />
+                <span>Gmail API Notifications</span>
               </div>
-              <div className="p-2 rounded-lg bg-white/5 text-center text-slate-300 flex items-center justify-center gap-1">
-                <Video className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Google Meet Auto</span>
+              <div className="p-3 rounded-xl bg-white/5 text-slate-300 flex items-center gap-2 border border-white/5">
+                <Video className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Google Meet Auto Creator</span>
               </div>
-              <div className="p-2 rounded-lg bg-white/5 text-center text-slate-300 flex items-center justify-center gap-1">
-                <GraduationCap className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Google Classroom</span>
+              <div className="p-3 rounded-xl bg-white/5 text-slate-300 flex items-center gap-2 border border-white/5">
+                <GraduationCap className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span>Google Classroom Roster</span>
               </div>
             </div>
           </div>
